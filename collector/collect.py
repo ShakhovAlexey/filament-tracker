@@ -1,0 +1,109 @@
+"""Главный скрипт сборщика. Запуск: python collector/collect.py
+
+Пишет в data/:
+  latest.json   — все катушки сейчас (это читает приложение)
+  history.json  — история цен по каждой катушке (только изменения)
+  changes.json  — что изменилось с прошлого запуска (подешевело, появилось)
+"""
+import json
+import sys
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from stores import bug, shop3d, woo  # noqa: E402
+from stores.common import Session  # noqa: E402
+
+DATA = Path(__file__).parent.parent / "data"
+BIG_DROP = 0.15  # «общее» уведомление: подешевело на 15% и больше
+HISTORY_LIMIT = 90
+
+STORES = [
+    # (код, название, функция сбора, адрес)
+    ("spider3d", "Spider3D", woo.collect, "https://www.spider3d.co.il"),
+    ("bug", "Bug", bug.collect, bug.BASE),
+    ("3dshop", "3Dshop", shop3d.collect, shop3d.BASE),
+]
+
+
+def load(name, default):
+    p = DATA / name
+    return json.loads(p.read_text("utf-8")) if p.exists() else default
+
+
+def save(name, obj):
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+def diff(old_items, new_items, now):
+    old = {i["id"]: i for i in old_items}
+    changes = []
+    for it in new_items:
+        o = old.get(it["id"])
+        if not o:
+            if old_items:  # в первый запуск не считаем всё «новым»
+                changes.append({"type": "new", "id": it["id"], "price": it["price"]})
+            continue
+        if it["price"] < o["price"]:
+            drop = (o["price"] - it["price"]) / o["price"]
+            changes.append({"type": "price_drop", "id": it["id"], "old": o["price"],
+                            "price": it["price"], "drop_pct": round(drop * 100, 1),
+                            "big": drop >= BIG_DROP})
+        elif it["price"] > o["price"]:
+            changes.append({"type": "price_up", "id": it["id"], "old": o["price"], "price": it["price"]})
+        if o.get("in_stock") is False and it.get("in_stock") is True:
+            changes.append({"type": "back_in_stock", "id": it["id"], "price": it["price"]})
+    return {"time": now, "changes": changes}
+
+
+def update_history(history, items, today):
+    for it in items:
+        h = history.setdefault(it["id"], [])
+        point = [today, it["price"], it["in_stock"]]
+        if not h or h[-1][1:] != point[1:]:
+            h.append(point)
+            del h[:-HISTORY_LIMIT]
+    return history
+
+
+def main():
+    DATA.mkdir(exist_ok=True)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    prev = load("latest.json", {"items": [], "stores": {}})
+    prev_by_store = {}
+    for i in prev["items"]:
+        prev_by_store.setdefault(i["store"], []).append(i)
+
+    sess = Session()
+    items, status = [], {}
+    for code, name, fn, base in STORES:
+        try:
+            got = fn(sess, code, name, base)
+            items += got
+            status[code] = {"name": name, "ok": True, "count": len(got), "time": now}
+            print(f"{name}: {len(got)} катушек")
+        except Exception as e:  # магазин упал — берём его прошлые данные, остальные продолжаем
+            traceback.print_exc()
+            items += prev_by_store.get(code, [])
+            old = prev.get("stores", {}).get(code, {})
+            status[code] = {"name": name, "ok": False, "error": str(e)[:200],
+                            "count": len(prev_by_store.get(code, [])), "time": old.get("time")}
+            print(f"{name}: ОШИБКА {e}")
+
+    # убираем дубли по id
+    items = list({i["id"]: i for i in items}.values())
+    changes = diff(prev["items"], items, now)
+    history = update_history(load("history.json", {}), items, now[:10])
+
+    save("latest.json", {"generated_at": now, "stores": status, "items": items})
+    save("changes.json", changes)
+    save("history.json", history)
+    print(f"Всего: {len(items)}, изменений: {len(changes['changes'])}")
+    if not any(s["ok"] for s in status.values()):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

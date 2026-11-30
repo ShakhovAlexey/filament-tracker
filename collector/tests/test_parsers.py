@@ -1,0 +1,65 @@
+"""Проверка разбора на настоящих карточках из магазинов. Запуск: python -m pytest collector/tests"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent))
+
+from collect import diff  # noqa: E402
+from normalize import build_item, color_of, material_of, weight_kg  # noqa: E402
+from stores import bug, shop3d, woo  # noqa: E402
+
+FX = HERE / "fixtures"
+
+
+def test_bug():
+    items = bug.parse_page((FX / "bug.html").read_text("utf-8"))
+    assert len(items) == 3
+    silk, cr, pa = items
+    assert (silk["brand"], silk["material"], silk["price"], silk["regular_price"]) == ("Bambu Lab", "PLA", 71, 119)
+    assert "Silk" in silk["finishes"] and silk["color"] == "multi"
+    assert (cr["brand"], cr["material"], cr["color"], cr["price"]) == ("Creality", "PLA", "green", 59)
+    assert (pa["material"], pa["color"]) == ("PA-CF", "orange")
+    assert silk["in_stock"] is None
+
+
+def test_3dshop():
+    items = shop3d.parse_result((FX / "shop3d.html").read_text("utf-8"))
+    assert len(items) == 4
+    hs, pm, pmax, petg = items
+    assert (hs["brand"], hs["material"], hs["color"], hs["price"], hs["regular_price"]) == ("Geeetech", "PLA", "pink", 93.5, 110)
+    assert "HF" in hs["finishes"]
+    assert (pm["brand"], pm["color"], pm["weight_kg"]) == ("Polymaker", "green", 1.0)
+    assert "Matte" in pm["finishes"]
+    assert (pmax["weight_kg"], pmax["price_per_kg"], pmax["in_stock"]) == (0.75, 224.0, False)
+    assert (petg["material"], petg["color"], petg["in_stock"]) == ("PETG", "gray", True)
+
+
+def test_woo_spider3d():
+    data = json.loads((FX / "spider3d.json").read_text("utf-8"))
+    items = [i for p in data if (i := woo.parse_product("spider3d", "Spider3D", p))]
+    assert len(items) == 2  # спрей отброшен
+    red, abs_ = items
+    assert (red["brand"], red["material"], red["color"], red["price"], red["in_stock"]) == ("Spider3D", "PLA", "red", 129, True)
+    assert "Galaxy" in red["finishes"]
+    # «עמיד-חום» (термостойкий) не должен стать коричневым цветом
+    assert (abs_["brand"], abs_["material"], abs_["color"], abs_["price"], abs_["regular_price"]) == ("eSUN", "ABS", "gray", 89.1, 99)
+
+
+def test_normalize_bits():
+    assert material_of("Bambu PLA-CF")[0] == "PLA-CF"
+    assert material_of("פילמנט PETG HF")[0] == "PETG"
+    assert color_of("צבע לבן שנהב")[0] == "white"
+    assert color_of("עמיד-חום שחור")[0] == "black"
+    assert weight_kg("גליל 500 גרם") == 0.5
+    assert weight_kg('2 ק"ג') == 2.0
+
+
+def test_diff():
+    a = build_item("s", "S", 1, "PLA white", "u", 100, in_stock=False)
+    b = dict(a, price=80, in_stock=True)
+    ch = diff([a], [b], "t")["changes"]
+    types = {c["type"] for c in ch}
+    assert types == {"price_drop", "back_in_stock"}
+    assert next(c for c in ch if c["type"] == "price_drop")["big"] is True
