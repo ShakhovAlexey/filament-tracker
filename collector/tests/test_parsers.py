@@ -131,3 +131,12 @@ def test_esun_short_names():
     from normalize import brand_of, material_of
     assert brand_of("eSilk-PLA 1.75 נחושת") == "eSUN"
     assert material_of("eLastic 1.75 שחור")[0] == "TPU"
+
+
+def test_shopify_3dfarm():
+    from stores import shopify
+    products = json.loads((FX / "3dfarm.json").read_text("utf-8"))
+    items = shopify.parse_products(products, "3dfarm", "3D Farm", "https://3dfarm.biz")
+    assert len(items) == 2  # спирт отброшен
+    assert all(i["brand"] == "AGF" and i["color"] == "white" and i["weight_kg"] == 1.0 for i in items)
+    assert items[0]["url"].startswith("https://3dfarm.biz/products/")

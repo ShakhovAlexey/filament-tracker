@@ -120,15 +120,15 @@ def brand_of(text: str, hint: str = "") -> str:
 # ---------- Цвет ----------
 # canonical: (русское имя для приложения, шаблон иврит/англ)
 COLORS = [
-    ("multi", "многоцветный", r"rainbow|gradient|dual|\btri[\s-]?colou?r|קשת|זיקית|chameleon|CMYK|צבעים שונים|מחליף צבעים|שילוב|דו[\s-]?צבע|multi[\s-]?colou?r|גרדיאנט"),
+    ("multi", "многоцветный", r"rainbow|gradient|dual|\btri[\s-]?colou?r|קשת|זיקית|chameleon|CMYK|צבעים שונים|מחליף צבעים|transition|צבע מעבר|שילוב|דו[\s-]?צבע|multi[\s-]?colou?r|גרדיאנט"),
     ("white", "белый", r"white|לבן|ivory|שנהב|snow|שלג|cotton|cream|קרם|ghost|pearl|פנינה"),
     ("black", "чёрный", r"black|שחור|charcoal|פחם"),
     ("gray", "серый", r"gr[ae]y|אפור|titan|silver(?!.*gold)|כסף|כסוף|chrome|כרום|steel|פלדה|slate|fossil"),
     ("red", "красный", r"\bred\b|אדום|scarlet|crimson|brick|לבנה|wine|יין|burgundy|בורגונדי|lava|לבה|ruby"),
     ("orange", "оранжевый", r"orange|כתום|mandarin|apricot|משמש|peach|אפרסק|terracotta"),
-    ("yellow", "жёлтый", r"yellow|צהוב|lemon|לימון"),
-    ("gold", "золотой", r"gold|זהב|זהוב"),
-    ("green", "зелёный", r"green|ירוק|mint|מנטה|olive|זית|grass|lime|ליים|sage|moss|טחב|jungle|forest"),
+    ("yellow", "жёлтый", r"yellow|צהוב|lemon|לימון|mustard|חרדל"),
+    ("gold", "золотой", r"gold|זהב|זהוב|brass|פליז"),
+    ("green", "зелёный", r"green|ירוק|mint|מנטה|olive|זית|grass|lime|ליים|sage|moss|טחב|jungle|forest|menthol|מנטול"),
     ("blue", "синий", r"blue|כחול|navy|cobalt|indigo|אינדיגו|periwinkle"),
     ("cyan", "голубой", r"cyan|תכלת|turquoise|טורקיז|sky|aqua|baby blue|ציאן|teal|ice\b|קרח"),
     ("purple", "фиолетовый", r"purple|סגול|violet|ויולט|lilac|lavender|לילך|plum|שזיף"),
