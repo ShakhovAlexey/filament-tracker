@@ -2,7 +2,7 @@ name: Сбор цен на филамент
 
 on:
   schedule:
-    - cron: "17 */4 * * *"   # каждые 4 часа
+    - cron: "17 */8 * * *"   # каждые 8 часов (укладываемся в бесплатные минуты GitHub)
   workflow_dispatch:          # кнопка «Run workflow» для ручного запуска
 
 permissions:
