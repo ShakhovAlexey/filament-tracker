@@ -54,6 +54,8 @@ def test_normalize_bits():
     assert color_of("עמיד-חום שחור")[0] == "black"
     assert weight_kg("גליל 500 גרם") == 0.5
     assert weight_kg('2 ק"ג') == 2.0
+    assert weight_kg("Black PLA Filament 70M 1.75 mm KOKONI") == 0.21
+    assert weight_kg("PLA 1.75mm 1kg") == 1.0
 
 
 def test_diff():

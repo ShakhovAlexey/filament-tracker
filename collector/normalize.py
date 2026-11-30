@@ -155,6 +155,10 @@ def weight_kg(text: str) -> float:
     m = re.search(r"(\d{2,5})\s*(g\b|gr|גרם|ג'?\b)", t, re.I)
     if m:
         return int(m.group(1)) / 1000
+    # длина в метрах (например, «70M» у KOKONI): 1 м прутка 1.75 мм ≈ 3 г
+    m = re.search(r"\b(\d{1,3})\s*(m|מטר)\b", t, re.I)
+    if m:
+        return round(int(m.group(1)) * 0.003, 2)
     return 1.0  # по умолчанию катушка 1 кг
 
 

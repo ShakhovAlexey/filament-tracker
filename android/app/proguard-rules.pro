@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.printix.filament.**$$serializer { *; }
+-keepclassmembers class com.printix.filament.** { *** Companion; }
+-keepclasseswithmembers class com.printix.filament.** { kotlinx.serialization.KSerializer serializer(...); }
