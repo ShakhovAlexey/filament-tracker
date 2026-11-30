@@ -2,7 +2,7 @@
 Проверено на spider3d.co.il. Подходит и для других Woo-магазинов, если API у них открыт.
 """
 import html
-from normalize import build_item, is_filament
+from normalize import NOT_FILAMENT, build_item, is_filament
 
 
 def _price(p, key):
@@ -22,6 +22,8 @@ def _attr(p, *names):
 def parse_product(store, store_name, p):
     title = html.unescape(p.get("name", ""))
     cats = " ".join(c.get("name", "") for c in p.get("categories", []))
+    if NOT_FILAMENT.search(title):
+        return None
     if not is_filament(f"{title} {cats}") and "פילמנט" not in cats:
         return None
     price = _price(p, "price")

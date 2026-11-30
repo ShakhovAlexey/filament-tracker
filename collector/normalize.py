@@ -8,6 +8,7 @@ import re
 # ---------- Фильтр: это вообще филамент? ----------
 FILAMENT_WORDS = re.compile(r"פילמנט|סליל|גליל|filament|spool|refill", re.I)
 NOT_FILAMENT = re.compile(
+    r"לעט|עבור עט|עט תלת|3d\s*pen|דוגמית|\bsample\b|"
     r"resin|שרף|חיישן|sensor|buffer|באפר|מכלול|מסנן|\bfilter\b|פילטר|מד לחות|hygrometer|נוזל|nozzle|פיה|זרבובית|hotend|"
     r"מייבש|dryer|ספריי|spray|IPA|כרטיס|gift|מתנה|AMS(?! lite)|משטח|plate|"
     r"עט תלת|3d pen|מחזיק|holder|קופסת|box(?!ed)|כלי|tool",

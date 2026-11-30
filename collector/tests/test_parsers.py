@@ -48,11 +48,22 @@ def test_woo_spider3d():
     data = json.loads((FX / "spider3d.json").read_text("utf-8"))
     items = [i for p in data if (i := woo.parse_product("spider3d", "Spider3D", p))]
     assert len(items) == 2  # спрей отброшен
+    pen = dict(data[1], name="10 צבעים של PLA  עבור עט תלת מימד")
+    assert woo.parse_product("spider3d", "Spider3D", pen) is None  # стержни для 3D-ручки
     red, abs_ = items
     assert (red["brand"], red["material"], red["color"], red["price"], red["in_stock"]) == ("Spider3D", "PLA", "red", 129, True)
     assert "Galaxy" in red["finishes"]
     # «עמיד-חום» (термостойкий) не должен стать коричневым цветом
     assert (abs_["brand"], abs_["material"], abs_["color"], abs_["price"], abs_["regular_price"]) == ("eSUN", "ABS", "gray", 89.1, 99)
+
+
+def test_not_spools():
+    from normalize import is_filament
+    assert not is_filament("10 צבעים של PLA  עבור עט תלת מימד פילמנט")
+    assert not is_filament("מארז 20 צבעים שונים, פילמנטים PLA לעט תלת מימד GEEETECH")
+    assert not is_filament("דוגמית פילמנט PRUSAMENT PETG צבע אפור פחם, תוצרת פרוסה, 25 ג0רם")
+    assert is_filament("גליל פילמנט PETG, צבע שחור מתוצרת חברת Geeetech")
+    assert is_filament("מארז גלילי PLA Tasty Pack של חברת FILAMENT PM פילמנט")
 
 
 def test_normalize_bits():
