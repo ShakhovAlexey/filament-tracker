@@ -44,6 +44,13 @@ def test_3dshop():
     assert (petg["material"], petg["color"], petg["in_stock"]) == ("PETG", "gray", True)
 
 
+def test_3dshop_skips_pen_and_samples():
+    html = (FX / "shop3d.html").read_text("utf-8")
+    html = html.replace("גליל פילמנט PETG, צבע אפור מתוצרת חברת Geeetech",
+                        "דוגמית פילמנט PRUSAMENT PETG צבע אפור פחם, 25 ג0רם")
+    assert len(shop3d.parse_result(html)) == 3
+
+
 def test_woo_spider3d():
     data = json.loads((FX / "spider3d.json").read_text("utf-8"))
     items = [i for p in data if (i := woo.parse_product("spider3d", "Spider3D", p))]

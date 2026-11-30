@@ -3,7 +3,7 @@
 Сайт за Cloudflare: если сборщик получит 403, магазин помечается как недоступный.
 """
 from bs4 import BeautifulSoup
-from normalize import build_item
+from normalize import NOT_FILAMENT, build_item
 from .common import to_price
 
 BASE = "https://3dshop.co.il"
@@ -22,6 +22,8 @@ def parse_result(html, store="3dshop", store_name="3Dshop"):
         if not prices:
             continue
         title = t.get_text(" ", strip=True)
+        if NOT_FILAMENT.search(title):  # стержни для 3D-ручки, пробники, аксессуары
+            continue
         brand = card.select_one(".brand_name")
         stock = card.select_one(".inventory")
         stock_txt = stock.get_text(" ", strip=True) if stock else ""
