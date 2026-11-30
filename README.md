@@ -18,8 +18,10 @@
 | Bug | страницы каталога | нет в каталоге (пока «неизвестно») |
 | 3Dshop | `/filter` (JSON с HTML карточек), за Cloudflare | да |
 | MakerDepot | страницы каталога → страница товара (все цвета) | да |
+| 3D-Design | страницы каталога WooCommerce | да |
+| Piitel | страница категории WooCommerce (только филамент) | да |
 
-Подключены: Spider3D, Bug, 3Dshop, MakerDepot. Пропущены: Gekko (проверка «не робот»), KSP (защита Cloudflare, товары подгружаются скриптом), Creality Israel (сайт не работал 01.12.2026).
+Подключены: Spider3D, Bug, 3Dshop, MakerDepot, 3D-Design, Piitel. Пропущены (01.12.2026): Gekko (проверка «не робот»), Beyond3D и TemPlast (защита Cloudflare), KSP (Cloudflare, товары подгружаются скриптом), Creality Israel и eSUN Israel (сайты не отвечают, ошибка 503), NSF3D (нет интернет-магазина).
 
 ## Ручной запуск
 Actions → «Сбор цен на филамент» → Run workflow.

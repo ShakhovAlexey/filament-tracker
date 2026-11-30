@@ -8,9 +8,9 @@ import re
 # ---------- Фильтр: это вообще филамент? ----------
 FILAMENT_WORDS = re.compile(r"פילמנט|סליל|גליל|filament|spool|refill", re.I)
 NOT_FILAMENT = re.compile(
-    r"באנדל|\bbundle\b|לעט|עבור עט|עט תלת|3d\s*pen|דוגמית|\bsample\b|"
+    r"באנדל|\bbundle\b|לעט|עבור עט|עט תלת|3d\s*(printing\s*)?pen|דוגמית|\bsample\b|"
     r"resin|שרף|חיישן|sensor|buffer|באפר|מכלול|מסנן|\bfilter\b|פילטר|מד לחות|hygrometer|נוזל|nozzle|פיה|זרבובית|hotend|"
-    r"מייבש|dryer|ספריי|spray|IPA|כרטיס|gift|מתנה|AMS(?! lite)|משטח|plate|"
+    r"מייבש|dryer|ספריי|spray|IPA|כרטיס|gift|מתנה|^(?=.*\bAMS\b)(?!.*(?:תאימות|מתאים|תואם|compatib))|משטח|plate|"
     r"עט תלת|3d pen|מחזיק|holder|קופסת|box(?!ed)|כלי|tool",
     re.I,
 )
@@ -34,14 +34,14 @@ MATERIALS = [
     ("PETG", r"PETG|PET-G|\bPET\b"),
     ("ABS", r"ABS"),
     ("ASA", r"ASA\b"),
-    ("TPU", r"TPU|TPE|flex|גמיש"),
+    ("TPU", r"TPU|TPE|flex|elastic|גמיש"),
     ("PA", r"\be?PA\d*\b|nylon|ניילון"),
     ("PC", r"\bePC\b|\bPC\b|polycarbonate|פוליקרבונט"),
     ("PP", r"\bPP\d*D?\b|PPJet|polypropylene|פוליפרופילן"),
     ("HDPE", r"HDPE"),
     ("PVA", r"\bPVA\b"),
     ("HIPS", r"HIPS"),
-    ("PVB", r"PVB"),
+    ("PVB", r"PVB|polysmooth"),
     ("Support", r"support|תמיכ|BVOH"),
     ("PLA", r"PLA"),
     # линейки, где в названии нет слова PLA, но это PLA
@@ -77,9 +77,9 @@ def material_of(title: str):
 # ---------- Бренд ----------
 BRANDS = [
     ("Bambu Lab", r"bambu|במבו|באמבו"),
-    ("eSUN", r"esun|איסאן"),
+    ("eSUN", r"esun|איסאן|איסון|\be-?(silk|pla|petg|tpu|asa|abs|pc|pa|lastic|flex|marble|wood|twinkling)\b"),
     ("Sunlu", r"sunlu|סנלו"),
-    ("Polymaker", r"polymaker|panchroma|polylite|polyterra|פולימייקר"),
+    ("Polymaker", r"polymaker|panchroma|polylite|polyterra|polysmooth|פולימייקר"),
     ("Elegoo", r"elegoo|אלגו"),
     ("Creality", r"creality|קריאליטי"),
     ("Anycubic", r"anycubic"),

@@ -109,3 +109,25 @@ def test_makerdepot_links_and_bundles():
     from normalize import is_filament
     assert makerdepot.bundle_weight("באנדל צבעוני 4 יחידות לבחירה") == "4kg"
     assert not is_filament("באנדל צבעוני 4 יחידות לבחירה – פילמנט למדפסת תלת מימד – ABS – מבית SUNLU")
+
+
+def test_woohtml_3ddesign():
+    from stores import woohtml
+    items, _ = woohtml.parse_page((FX / "3ddesign.html").read_text("utf-8"), "3ddesign", "3D-Design")
+    assert len(items) == 3
+    assert [i["in_stock"] for i in items] == [True, True, False]
+    assert all(i["brand"] == "Sunlu" or i["brand"] for i in items)
+    assert items[0]["color"] != "other" and items[0]["material"] != "Other"
+
+
+def test_woohtml_piitel_strict():
+    from stores import woohtml
+    items, _ = woohtml.parse_page((FX / "piitel.html").read_text("utf-8"), "piitel", "Piitel", strict=True)
+    assert len(items) == 2  # принтер и 3D-ручка отброшены
+    assert all(i["brand"] == "Sunlu" and i["material"] == "PLA" for i in items)
+
+
+def test_esun_short_names():
+    from normalize import brand_of, material_of
+    assert brand_of("eSilk-PLA 1.75 נחושת") == "eSUN"
+    assert material_of("eLastic 1.75 שחור")[0] == "TPU"

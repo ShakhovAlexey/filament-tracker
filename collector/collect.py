@@ -13,7 +13,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from stores import bug, makerdepot, shop3d, woo  # noqa: E402
+from functools import partial  # noqa: E402
+
+from stores import bug, makerdepot, shop3d, woo, woohtml  # noqa: E402
 from stores.common import Session  # noqa: E402
 
 DATA = Path(__file__).parent.parent / "data"
@@ -26,6 +28,10 @@ STORES = [
     ("bug", "Bug", bug.collect, bug.BASE),
     ("3dshop", "3Dshop", shop3d.collect, shop3d.BASE),
     ("makerdepot", "MakerDepot", makerdepot.collect, makerdepot.CATALOG),
+    ("3ddesign", "3D-Design", woohtml.collect,
+     "https://www.3d-design.co.il/product-category/%D7%A4%D7%99%D7%9C%D7%9E%D7%A0%D7%98-%D7%9C%D7%9E%D7%93%D7%A4%D7%A1%D7%95%D7%AA-%D7%AA%D7%9C%D7%AA-%D7%9E%D7%99%D7%9E%D7%93/"),
+    ("piitel", "Piitel", partial(woohtml.collect, strict=True),  # в категории есть и принтеры
+     "https://piitel.co.il/cats/%D7%9E%D7%93%D7%A4%D7%A1%D7%95%D7%AA-%D7%AA%D7%9C%D7%AA-%D7%9E%D7%99%D7%9E%D7%93/"),
 ]
 
 
