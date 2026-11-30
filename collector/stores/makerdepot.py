@@ -35,7 +35,7 @@ def bundle_weight(title):
     return f"{m.group(1)}kg" if m and "באנדל" in title else ""
 
 
-def parse_product(html, url, store="makerdepot", store_name="MakerDepot"):
+def parse_product(html, url, store="makerdepot", store_name="MakerDepot", brand=""):
     soup = BeautifulSoup(html, "html.parser")
     h1 = soup.select_one("h1")
     if not h1:
@@ -66,7 +66,7 @@ def parse_product(html, url, store="makerdepot", store_name="MakerDepot"):
                 store, store_name, str(v.get("variation_id")), f"{name} – {color}".strip(" –"),
                 f"{url}?{q}" if q else url, float(price),
                 float(reg) if reg and float(reg) > float(price) else None, bool(v.get("is_in_stock")),
-                color_hint=color, image=(v.get("image") or {}).get("thumb_src") or image, weight_hint=wh,
+                brand_hint=brand, color_hint=color, image=(v.get("image") or {}).get("thumb_src") or image, weight_hint=wh,
             ))
     else:  # простой товар без выбора цвета
         pr = soup.select_one(".summary .price") or soup.select_one(".price")
@@ -76,7 +76,7 @@ def parse_product(html, url, store="makerdepot", store_name="MakerDepot"):
             in_stock = not (stock and "out-of-stock" in stock.get("class", []))
             out.append(build_item(store, store_name, url.rstrip("/").split("/")[-1], name, url,
                                   min(prices), max(prices) if max(prices) > min(prices) else None,
-                                  in_stock, image=image, weight_hint=wh))
+                                  in_stock, brand_hint=brand, image=image, weight_hint=wh))
     return out
 
 

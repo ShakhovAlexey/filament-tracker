@@ -21,8 +21,9 @@
 | 3D-Design | страницы каталога WooCommerce | да |
 | Piitel | страница категории WooCommerce (только филамент) | да |
 | 3D Farm (AGF Israel) | Shopify `/products.json` | да |
+| Kingroon Israel | категория WooCommerce → страница товара (все цвета) | да |
 
-Подключены: Spider3D, Bug, 3Dshop, MakerDepot, 3D-Design, Piitel, 3D Farm. Пропущены (01.12.2026): Gekko (проверка «не робот»), Beyond3D и TemPlast (защита Cloudflare), KSP (Cloudflare, товары подгружаются скриптом), Creality Israel и eSUN Israel (сайты не отвечают, ошибка 503), NSF3D (нет интернет-магазина).
+Подключены: Spider3D, Bug, 3Dshop, MakerDepot, 3D-Design, Piitel, 3D Farm, Kingroon. Пропущены (01.12.2026): Gekko (проверка «не робот»), Beyond3D и TemPlast (защита Cloudflare), KSP (Cloudflare, товары подгружаются скриптом), Creality Israel и eSUN Israel (сайты не отвечают, ошибка 503), NSF3D (нет интернет-магазина).
 
 ## Ручной запуск
 Actions → «Сбор цен на филамент» → Run workflow.

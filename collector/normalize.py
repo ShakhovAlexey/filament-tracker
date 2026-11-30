@@ -59,7 +59,7 @@ FINISHES = [
     ("Translucent", r"translucent|transparent|שקוף"),
     ("Wood", r"wood|עץ"),
     ("Metal", r"metal|מתכת"),
-    ("Gradient", r"gradient|rainbow|גרדיאנט|קשת"),
+    ("Gradient", r"gradient|graident|rainbow|גרדיאנט|קשת"),
     ("Dual", r"dual|tri[\s-]?color|דו[\s-]?צבע"),
     ("HF", r"\bHF\b|\bHS\b|high[\s-]?speed|hyper|מהירה"),
     ("Plus", r"PLA\s*\+|PLA\s*plus|PLA\s*pro|\+PLA|ePLA\+"),
@@ -120,7 +120,7 @@ def brand_of(text: str, hint: str = "") -> str:
 # ---------- Цвет ----------
 # canonical: (русское имя для приложения, шаблон иврит/англ)
 COLORS = [
-    ("multi", "многоцветный", r"rainbow|gradient|dual|\btri[\s-]?colou?r|קשת|זיקית|chameleon|CMYK|צבעים שונים|מחליף צבעים|transition|צבע מעבר|שילוב|דו[\s-]?צבע|multi[\s-]?colou?r|גרדיאנט"),
+    ("multi", "многоцветный", r"rainbow|gradient|graident|macaron|candy series|dual|\btri[\s-]?colou?r|קשת|זיקית|chameleon|CMYK|צבעים שונים|מחליף צבעים|transition|צבע מעבר|שילוב|דו[\s-]?צבע|multi[\s-]?colou?r|גרדיאנט"),
     ("white", "белый", r"white|לבן|ivory|שנהב|snow|שלג|cotton|cream|קרם|ghost|pearl|פנינה"),
     ("black", "чёрный", r"black|שחור|charcoal|פחם"),
     ("gray", "серый", r"gr[ae]y|אפור|titan|silver(?!.*gold)|כסף|כסוף|chrome|כרום|steel|פלדה|slate|fossil"),
@@ -133,7 +133,7 @@ COLORS = [
     ("cyan", "голубой", r"cyan|תכלת|turquoise|טורקיז|sky|aqua|baby blue|ציאן|teal|ice\b|קרח"),
     ("purple", "фиолетовый", r"purple|סגול|violet|ויולט|lilac|lavender|לילך|plum|שזיף"),
     ("pink", "розовый", r"pink|ורוד|magenta|מג'נטה|מגנטה|rose|sakura|coral|קורל"),
-    ("brown", "коричневый", r"brown|(?<!עמיד-)(?<!עמיד )חום|chocolate|coffee|\btan\b|beige|בז'|desert|wood|khaki|חאקי|skin|עור|גוף|caramel|קרמל|טרקוטה|שזוף"),
+    ("brown", "коричневый", r"brown|(?<!עמיד-)(?<!עמיד )חום|chocolate|coffee|\btan\b|beige|בז'|בז׳|צבע עץ|desert|wood|khaki|חאקי|skin|עור|גוף|caramel|קרמל|טרקוטה|שזוף"),
     ("copper", "медный", r"copper|נחושת|bronze|ברונזה|רוז גולד|rose gold"),
     ("transparent", "прозрачный", r"transparent|clear|שקוף|natural|טבעי|נטורל"),
     ("multi", "многоцветный", r"rainbow|gradient|dual|\btri|קשת|multi|צבעוני"),

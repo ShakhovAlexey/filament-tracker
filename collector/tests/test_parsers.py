@@ -140,3 +140,18 @@ def test_shopify_3dfarm():
     assert len(items) == 2  # спирт отброшен
     assert all(i["brand"] == "AGF" and i["color"] == "white" and i["weight_kg"] == 1.0 for i in items)
     assert items[0]["url"].startswith("https://3dfarm.biz/products/")
+
+
+def test_kingroon_variations_with_default_brand():
+    from stores import makerdepot
+    html = (FX / "kingroon_product.html").read_text("utf-8")
+    items = makerdepot.parse_product(html, "https://kingroon.co.il/product/abs-filament/", "kingroon", "Kingroon", brand="Kingroon")
+    assert len(items) == 3
+    assert all(i["brand"] == "Kingroon" and i["material"] == "ABS" and i["price"] == 47.9 for i in items)
+    assert [i["in_stock"] for i in items] == [False, True, True]
+
+
+def test_more_color_names():
+    from normalize import color_of
+    assert color_of("Basic PLA Filament 1kg – בז׳ בהיר")[0] == "brown"
+    assert color_of("Silk Graident Filament 1kg – Macaron")[0] == "multi"

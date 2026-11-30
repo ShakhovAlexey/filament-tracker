@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from functools import partial  # noqa: E402
 
-from stores import bug, makerdepot, shop3d, shopify, woo, woohtml  # noqa: E402
+from stores import bug, makerdepot, shop3d, shopify, woo, woohtml, woovariants  # noqa: E402
 from stores.common import Session  # noqa: E402
 
 DATA = Path(__file__).parent.parent / "data"
@@ -31,6 +31,8 @@ STORES = [
     ("3ddesign", "3D-Design", woohtml.collect,
      "https://www.3d-design.co.il/product-category/%D7%A4%D7%99%D7%9C%D7%9E%D7%A0%D7%98-%D7%9C%D7%9E%D7%93%D7%A4%D7%A1%D7%95%D7%AA-%D7%AA%D7%9C%D7%AA-%D7%9E%D7%99%D7%9E%D7%93/"),
     ("3dfarm", "3D Farm", shopify.collect, "https://3dfarm.biz"),  # магазин AGF Israel
+    ("kingroon", "Kingroon", partial(woovariants.collect, brand="Kingroon"),  # магазин бренда Kingroon
+     "https://kingroon.co.il/product-category/%D7%97%D7%95%D7%9E%D7%A8%D7%99-%D7%92%D7%9C%D7%9D/%D7%A4%D7%99%D7%9C%D7%9E%D7%A0%D7%98%D7%99%D7%9D/"),
     ("piitel", "Piitel", partial(woohtml.collect, strict=True),  # в категории есть и принтеры
      "https://piitel.co.il/cats/%D7%9E%D7%93%D7%A4%D7%A1%D7%95%D7%AA-%D7%AA%D7%9C%D7%AA-%D7%9E%D7%99%D7%9E%D7%93/"),
 ]
