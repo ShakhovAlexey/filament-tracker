@@ -168,13 +168,13 @@ def diameter_of(text: str) -> float:
 
 # ---------- Итоговая запись ----------
 def build_item(store, store_name, pid, title, url, price, regular_price=None,
-               in_stock=None, brand_hint="", color_hint="", image=None):
+               in_stock=None, brand_hint="", color_hint="", image=None, weight_hint=""):
     full = f"{title} {color_hint}"
     material, finishes = material_of(title)
     color, color_ru = color_of(color_hint or title)
     if color == "other" and color_hint:
         color, color_ru = color_of(title)
-    w = weight_kg(title)
+    w = weight_kg(f"{title} {weight_hint}")
     item = {
         "id": f"{store}:{pid}",
         "store": store,

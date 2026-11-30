@@ -34,7 +34,8 @@ def parse_page(html, store="bug", store_name="Bug"):
         out.append(build_item(store, store_name, f"{pid}:{href}", title, BASE + href,
                               min(prices), max(prices) if len(prices) > 1 else None,
                               None, brand_hint=brand, color_hint=slug_words,
-                              image=(BASE + img["data-original"]) if img and img.get("data-original", "").startswith("/") else None))
+                              image=(BASE + img["data-original"]) if img and img.get("data-original", "").startswith("/") else None,
+                              weight_hint=slug_words))
     return out
 
 

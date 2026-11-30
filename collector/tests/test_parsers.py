@@ -22,6 +22,14 @@ def test_bug():
     assert (cr["brand"], cr["material"], cr["color"], cr["price"]) == ("Creality", "PLA", "green", 59)
     assert (pa["material"], pa["color"]) == ("PA-CF", "orange")
     assert silk["in_stock"] is None
+    assert cr["weight_kg"] == 1.0  # «1kg» в адресе
+
+
+def test_bug_weight_from_url():
+    html = (FX / "bug.html").read_text("utf-8").replace(
+        "/brand/bambulab/pa6/gf/orange", "/brand/kokoni/color/gold/pla/70m/200g/filamet")
+    kok = bug.parse_page(html)[-1]
+    assert (kok["weight_kg"], kok["price_per_kg"]) == (0.2, 945.0)
 
 
 def test_3dshop():
