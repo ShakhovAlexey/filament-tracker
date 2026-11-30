@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from stores import bug, shop3d, woo  # noqa: E402
+from stores import bug, makerdepot, shop3d, woo  # noqa: E402
 from stores.common import Session  # noqa: E402
 
 DATA = Path(__file__).parent.parent / "data"
@@ -25,6 +25,7 @@ STORES = [
     ("spider3d", "Spider3D", woo.collect, "https://www.spider3d.co.il"),
     ("bug", "Bug", bug.collect, bug.BASE),
     ("3dshop", "3Dshop", shop3d.collect, shop3d.BASE),
+    ("makerdepot", "MakerDepot", makerdepot.collect, makerdepot.CATALOG),
 ]
 
 

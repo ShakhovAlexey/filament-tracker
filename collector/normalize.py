@@ -8,7 +8,7 @@ import re
 # ---------- Фильтр: это вообще филамент? ----------
 FILAMENT_WORDS = re.compile(r"פילמנט|סליל|גליל|filament|spool|refill", re.I)
 NOT_FILAMENT = re.compile(
-    r"לעט|עבור עט|עט תלת|3d\s*pen|דוגמית|\bsample\b|"
+    r"באנדל|\bbundle\b|לעט|עבור עט|עט תלת|3d\s*pen|דוגמית|\bsample\b|"
     r"resin|שרף|חיישן|sensor|buffer|באפר|מכלול|מסנן|\bfilter\b|פילטר|מד לחות|hygrometer|נוזל|nozzle|פיה|זרבובית|hotend|"
     r"מייבש|dryer|ספריי|spray|IPA|כרטיס|gift|מתנה|AMS(?! lite)|משטח|plate|"
     r"עט תלת|3d pen|מחזיק|holder|קופסת|box(?!ed)|כלי|tool",
@@ -133,8 +133,8 @@ COLORS = [
     ("cyan", "голубой", r"cyan|תכלת|turquoise|טורקיז|sky|aqua|baby blue|ציאן|teal|ice\b|קרח"),
     ("purple", "фиолетовый", r"purple|סגול|violet|ויולט|lilac|lavender|לילך|plum|שזיף"),
     ("pink", "розовый", r"pink|ורוד|magenta|מג'נטה|מגנטה|rose|sakura|coral|קורל"),
-    ("brown", "коричневый", r"brown|(?<!עמיד-)(?<!עמיד )חום|chocolate|coffee|\btan\b|beige|בז'|desert|wood|skin|עור|גוף|caramel|קרמל|טרקוטה|שזוף"),
-    ("copper", "медный", r"copper|נחושת|bronze|ברונזה"),
+    ("brown", "коричневый", r"brown|(?<!עמיד-)(?<!עמיד )חום|chocolate|coffee|\btan\b|beige|בז'|desert|wood|khaki|חאקי|skin|עור|גוף|caramel|קרמל|טרקוטה|שזוף"),
+    ("copper", "медный", r"copper|נחושת|bronze|ברונזה|רוז גולד|rose gold"),
     ("transparent", "прозрачный", r"transparent|clear|שקוף|natural|טבעי|נטורל"),
     ("multi", "многоцветный", r"rainbow|gradient|dual|\btri|קשת|multi|צבעוני"),
 ]

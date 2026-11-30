@@ -91,3 +91,21 @@ def test_diff():
     types = {c["type"] for c in ch}
     assert types == {"price_drop", "back_in_stock"}
     assert next(c for c in ch if c["type"] == "price_drop")["big"] is True
+
+
+def test_makerdepot_product():
+    from stores import makerdepot
+    url = "https://makerdepot.co.il/shop/esun-abs-plus-filament-175mm-1kg/"
+    items = makerdepot.parse_product((FX / "makerdepot_product.html").read_text("utf-8"), url)
+    assert len(items) == 9  # 9 цветов
+    red = next(i for i in items if i["color"] == "red")
+    assert (red["brand"], red["material"], red["price"], red["regular_price"], red["in_stock"]) == ("eSUN", "ABS", 65, 79, True)
+    assert red["url"].endswith("?attribute_pa_filament-color=red")
+    assert "אדום" in red["title"]
+
+
+def test_makerdepot_links_and_bundles():
+    from stores import makerdepot
+    from normalize import is_filament
+    assert makerdepot.bundle_weight("באנדל צבעוני 4 יחידות לבחירה") == "4kg"
+    assert not is_filament("באנדל צבעוני 4 יחידות לבחירה – פילמנט למדפסת תלת מימד – ABS – מבית SUNLU")
