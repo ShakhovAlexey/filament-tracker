@@ -2,6 +2,8 @@
 Каждый цвет — отдельная карточка, цвет есть в адресе (/brand/bambulab/petg/hf/green).
 Наличие в каталоге не показано -> in_stock = None (неизвестно).
 """
+import re
+
 from bs4 import BeautifulSoup
 from normalize import build_item, is_filament
 from .common import to_price
@@ -39,6 +41,17 @@ def parse_page(html, store="bug", store_name="Bug"):
     return out
 
 
+AVAIL = re.compile(r'"availability"\s*:\s*"https?://schema\.org/(\w+)"')
+
+
+def stock_from_page(html):
+    """Наличие из служебных данных страницы товара (schema.org Product → offers.availability)."""
+    m = AVAIL.search(html)
+    if not m:
+        return None
+    return m.group(1) in ("InStock", "LimitedAvailability", "OnlineOnly", "InStoreOnly")
+
+
 def collect(sess, store="bug", store_name="Bug", base=BASE):
     out, seen, page = [], set(), 1
     while page <= 30:
@@ -50,4 +63,10 @@ def collect(sess, store="bug", store_name="Bug", base=BASE):
             seen.add(i["id"])
         out += items
         page += 1
+    # наличие видно только на странице самой катушки
+    for it in out:
+        try:
+            it["in_stock"] = stock_from_page(sess.get(it["url"]).text)
+        except Exception:  # одна страница не открылась — наличие остаётся «неизвестно»
+            pass
     return out

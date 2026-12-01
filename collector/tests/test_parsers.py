@@ -155,3 +155,17 @@ def test_more_color_names():
     from normalize import color_of
     assert color_of("Basic PLA Filament 1kg – בז׳ בהיר")[0] == "brown"
     assert color_of("Silk Graident Filament 1kg – Macaron")[0] == "multi"
+
+
+def test_bug_stock_from_page():
+    page = '<script type="application/ld+json">{"offers":{"price":99.00,"availability":"http://schema.org/InStock"}}</script>'
+    assert bug.stock_from_page(page) is True
+    assert bug.stock_from_page(page.replace("InStock", "OutOfStock")) is False
+    assert bug.stock_from_page("<html></html>") is None
+
+
+def test_shipping_in_status():
+    from collect import SHIPPING, ship
+    assert ship("bug")["free_shipping_from"] == 450
+    assert ship("3dfarm")["free_shipping_from"] is None and "35" in ship("3dfarm")["shipping_note"]
+    assert {"bug", "3dshop", "makerdepot", "spider3d", "3ddesign", "3dfarm", "kingroon", "piitel"} <= set(SHIPPING)

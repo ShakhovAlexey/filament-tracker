@@ -45,7 +45,22 @@ data class Item(
 }
 
 @Serializable
-data class StoreStatus(val name: String, val ok: Boolean, val count: Int = 0, val time: String? = null)
+data class StoreStatus(
+    val name: String, val ok: Boolean, val count: Int = 0, val time: String? = null,
+    val free_shipping_from: Double? = null, val shipping_note: String? = null,
+) {
+    val shippingShort: String get() = free_shipping_from?.let { "бесплатная доставка от ${fmt(it)} ₪" } ?: (shipping_note ?: "")
+}
+
+/** Та же катушка в других магазинах: бренд, материал, отделка, цвет и вес совпадают. */
+fun sameSpool(a: Item, all: List<Item>): List<Item> {
+    if (a.brand.isBlank() || a.color == "other" || a.color == "multi") return emptyList()
+    val f = a.finishes.toSet()
+    return all.filter {
+        it.store != a.store && it.brand.equals(a.brand, true) && it.material == a.material &&
+            it.finishes.toSet() == f && it.color == a.color && kotlin.math.abs(it.weight_kg - a.weight_kg) < 0.01
+    }.groupBy { it.store }.map { (_, v) -> v.minBy { it.price } }.sortedBy { it.price }
+}
 
 @Serializable
 data class Latest(val generated_at: String, val stores: Map<String, StoreStatus> = emptyMap(), val items: List<Item> = emptyList())

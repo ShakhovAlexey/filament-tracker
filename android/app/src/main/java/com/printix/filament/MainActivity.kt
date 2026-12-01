@@ -122,7 +122,7 @@ fun App() {
             }
         }
     }
-    opened?.let { ItemSheet(it, onClose = { opened = null }) { prefsVersion++ } }
+    opened?.let { ItemSheet(it, latest, onOpen = { o -> opened = o }, onClose = { opened = null }) { prefsVersion++ } }
 }
 
 @Composable
@@ -306,11 +306,13 @@ fun ItemCard(it: Item, cheapest: Boolean, onClick: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ItemSheet(item: Item, onClose: () -> Unit, onPrefs: () -> Unit) {
+fun ItemSheet(item: Item, latest: Latest?, onOpen: (Item) -> Unit, onClose: () -> Unit, onPrefs: () -> Unit) {
     val ctx = LocalContext.current
     var watch by remember { mutableStateOf(Prefs(ctx).watches.firstOrNull { it.id == item.id }) }
     var targetDialog by remember { mutableStateOf(false) }
     val history = remember(item.id) { Repo.history(ctx, item.id) }
+    val others = remember(item.id, latest) { sameSpool(item, latest?.items ?: emptyList()) }
+    fun ship(code: String) = latest?.stores?.get(code)?.shippingShort.orEmpty()
 
     fun save(w: Watch?) {
         val p = Prefs(ctx)
@@ -338,6 +340,7 @@ fun ItemSheet(item: Item, onClose: () -> Unit, onPrefs: () -> Unit) {
             }
             Text(when (item.in_stock) { true -> "В наличии"; false -> "Нет в наличии"; null -> "Магазин не показывает наличие в каталоге" },
                 color = when (item.in_stock) { true -> InStock; false -> Sale; null -> Muted }, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+            ship(item.store).takeIf { it.isNotBlank() }?.let { Text("🚚 ${item.store_name}: $it", color = Muted, fontSize = 13.sp) }
             if (history.size >= 2) PriceChart(history)
             else Text("История цены появится после нескольких обновлений.", color = Muted, fontSize = 12.sp)
 
@@ -345,6 +348,24 @@ fun ItemSheet(item: Item, onClose: () -> Unit, onPrefs: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().height(50.dp), shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Ink)) {
                 Icon(Icons.Filled.ShoppingCart, null); Spacer(Modifier.width(8.dp)); Text("Открыть в ${item.store_name}", fontWeight = FontWeight.Bold)
+            }
+            if (others.isNotEmpty()) {
+                Text("Эта же катушка в других магазинах", fontWeight = FontWeight.Bold, color = Ink)
+                others.forEach { o ->
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ground).clickable { onOpen(o) }.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(o.store_name, fontWeight = FontWeight.SemiBold, color = Ink)
+                            val st = when (o.in_stock) { true -> "в наличии"; false -> "нет в наличии"; null -> "" }
+                            Text(listOf(st, ship(o.store)).filter { it.isNotBlank() }.joinToString(" · "), fontSize = 12.sp, color = Muted)
+                        }
+                        val d = o.price - item.price
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text("${fmt(o.price)} ₪", fontWeight = FontWeight.ExtraBold, color = if (d < 0) InStock else Ink)
+                            if (d != 0.0) Text((if (d < 0) "дешевле на " else "дороже на ") + "${fmt(kotlin.math.abs(d))} ₪", fontSize = 11.sp, color = if (d < 0) InStock else Muted)
+                        }
+                    }
+                }
             }
             if (watch == null) {
                 OutlinedButton(onClick = { save(Watch(item.id, null, item.price, item.in_stock)) },
@@ -483,6 +504,7 @@ fun WatchScreen(all: List<Item>, latest: Latest, onOpen: (Item) -> Unit, onPrefs
                 latest.stores.values.forEach { s ->
                     Text("${if (s.ok) "✓" else "✗"} ${s.name} — ${s.count} катушек" + if (!s.ok) " (старые данные)" else "",
                         fontSize = 13.sp, color = if (s.ok) Ink else Sale)
+                    if (s.shippingShort.isNotBlank()) Text("   🚚 ${s.shippingShort}", fontSize = 12.sp, color = Muted)
                 }
             }
         }

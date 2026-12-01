@@ -38,6 +38,20 @@ STORES = [
 ]
 
 
+# Бесплатная доставка: с какой суммы заказа (₪). None — бесплатной доставки нет или условие не найдено.
+# Проверено по страницам доставки магазинов 01.12.2026.
+SHIPPING = {
+    "bug": {"free_from": 450, "note": "Курьером бесплатно от 450 ₪, в постомат (לוקר) — от 99 ₪"},
+    "3dshop": {"free_from": 600, "note": "Бесплатно от 600 ₪"},
+    "makerdepot": {"free_from": 400, "note": "Бесплатно от 400 ₪, самовывоз в Ганот"},
+    "3dfarm": {"free_from": None, "note": "Бесплатной нет: 35 ₪ за коробку до 11 катушек, самовывоз в Хайфе"},
+    "piitel": {"free_from": None, "note": "Бесплатной нет: курьер 37 ₪, постомат 21 ₪, самовывоз в Нетании"},
+    "spider3d": {"free_from": None, "note": "Условия доставки — на сайте магазина"},
+    "3ddesign": {"free_from": None, "note": "Условия доставки — в корзине на сайте"},
+    "kingroon": {"free_from": None, "note": "Условия доставки — в корзине на сайте"},
+}
+
+
 def load(name, default):
     p = DATA / name
     return json.loads(p.read_text("utf-8")) if p.exists() else default
@@ -45,6 +59,11 @@ def load(name, default):
 
 def save(name, obj):
     (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+def ship(code):
+    s = SHIPPING.get(code, {})
+    return {"free_shipping_from": s.get("free_from"), "shipping_note": s.get("note")}
 
 
 def diff(old_items, new_items, now):
@@ -92,14 +111,14 @@ def main():
         try:
             got = fn(sess, code, name, base)
             items += got
-            status[code] = {"name": name, "ok": True, "count": len(got), "time": now}
+            status[code] = {"name": name, "ok": True, "count": len(got), "time": now, **ship(code)}
             print(f"{name}: {len(got)} катушек")
         except Exception as e:  # магазин упал — берём его прошлые данные, остальные продолжаем
             traceback.print_exc()
             items += prev_by_store.get(code, [])
             old = prev.get("stores", {}).get(code, {})
             status[code] = {"name": name, "ok": False, "error": str(e)[:200],
-                            "count": len(prev_by_store.get(code, [])), "time": old.get("time")}
+                            "count": len(prev_by_store.get(code, [])), "time": old.get("time"), **ship(code)}
             print(f"{name}: ОШИБКА {e}")
 
     # убираем дубли по id
