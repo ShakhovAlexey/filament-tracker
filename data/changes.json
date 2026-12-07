@@ -1,1 +1,1 @@
-{"time":"2026-12-07T02:25:56+00:00","changes":[{"type":"price_drop","id":"spider3d:83507","old":96.0,"price":86.0,"drop_pct":10.4,"big":false},{"type":"price_drop","id":"spider3d:72398","old":89.0,"price":69.0,"drop_pct":22.5,"big":true},{"type":"price_drop","id":"spider3d:67022","old":129.0,"price":119.0,"drop_pct":7.8,"big":false},{"type":"new","id":"makerdepot:35698","price":75.0}]}
+{"time":"2026-12-07T06:00:42+00:00","changes":[{"type":"price_up","id":"spider3d:77963","old":86.0,"price":96.0},{"type":"new","id":"makerdepot:filament-deal-of-the-month","price":99.0}]}
