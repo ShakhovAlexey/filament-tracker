@@ -1,1 +1,1 @@
-{"time":"2026-12-06T22:00:40+00:00","changes":[]}
+{"time":"2026-12-07T01:55:30+00:00","changes":[{"type":"price_drop","id":"spider3d:83507","old":96.0,"price":86.0,"drop_pct":10.4,"big":false},{"type":"price_drop","id":"spider3d:72398","old":89.0,"price":69.0,"drop_pct":22.5,"big":true},{"type":"price_drop","id":"spider3d:67022","old":129.0,"price":119.0,"drop_pct":7.8,"big":false},{"type":"new","id":"makerdepot:35698","price":75.0}]}
