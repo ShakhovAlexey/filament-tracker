@@ -1,1 +1,1 @@
-{"time":"2026-12-11T22:00:40+00:00","changes":[{"type":"new","id":"makerdepot:filament-deal-of-the-month","price":99.0}]}
+{"time":"2026-12-12T02:00:41+00:00","changes":[{"type":"price_drop","id":"spider3d:74902","old":121.0,"price":109.0,"drop_pct":9.9,"big":false},{"type":"price_drop","id":"spider3d:67022","old":119.0,"price":99.0,"drop_pct":16.8,"big":true}]}
