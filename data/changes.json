@@ -1,1 +1,1 @@
-{"time":"2026-12-20T22:00:41+00:00","changes":[]}
+{"time":"2026-12-20T23:40:21+00:00","changes":[{"type":"price_drop","id":"spider3d:76864","old":96.0,"price":86.0,"drop_pct":10.4,"big":false},{"type":"price_up","id":"spider3d:13245","old":69.0,"price":89.0},{"type":"price_drop","id":"spider3d:7308","old":89.0,"price":69.0,"drop_pct":22.5,"big":true}]}
