@@ -1,1 +1,1 @@
-{"time":"2027-01-01T18:00:43+00:00","changes":[{"type":"new","id":"3dshop:1926?values=5792","price":209.0},{"type":"new","id":"3dshop:1925?values=5788","price":251.0},{"type":"new","id":"3dshop:1925?values=5790","price":251.0},{"type":"new","id":"3dshop:1925?values=5789","price":251.0},{"type":"new","id":"3dshop:1925?values=5791","price":251.0},{"type":"new","id":"3dshop:1925?values=5787","price":251.0}]}
+{"time":"2027-01-01T22:00:37+00:00","changes":[{"type":"price_drop","id":"spider3d:24053","old":79.0,"price":69.0,"drop_pct":12.7,"big":false}]}
